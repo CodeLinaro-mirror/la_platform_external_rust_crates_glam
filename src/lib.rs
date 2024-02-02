@@ -15,18 +15,10 @@
   * square matrices: [`DMat2`], [`DMat3`] and [`DMat4`]
   * a quaternion type: [`DQuat`]
   * affine transformation types: [`DAffine2`] and [`DAffine3`]
-* [`i16`](mod@i16) types
-  * vectors: [`I16Vec2`], [`I16Vec3`] and [`I16Vec4`]
-* [`u16`](mod@u16) types
-  * vectors: [`U16Vec2`], [`U16Vec3`] and [`U16Vec4`]
 * [`i32`](mod@i32) types
   * vectors: [`IVec2`], [`IVec3`] and [`IVec4`]
 * [`u32`](mod@u32) types
   * vectors: [`UVec2`], [`UVec3`] and [`UVec4`]
-* [`i64`](mod@i64) types
-  * vectors: [`I64Vec2`], [`I64Vec3`] and [`I64Vec4`]
-* [`u64`](mod@u64) types
-  * vectors: [`U64Vec2`], [`U64Vec3`] and [`U64Vec4`]
 * [`bool`](mod@bool) types
   * vectors: [`BVec2`], [`BVec3`] and [`BVec4`]
 
@@ -222,8 +214,10 @@ and benchmarks.
 * `std` - the default feature, has no dependencies.
 * `approx` - traits and macros for approximate float comparisons
 * `bytemuck` - for casting into slices of bytes
-* `libm` - uses `libm` math functions instead of `std`, required to compile with `no_std`
+* `libm` - required to compile with `no_std`
 * `mint` - for interoperating with other 3D math libraries
+* `num-traits` - required to compile `no_std`, will be included when enabling
+  the `libm` feature
 * `rand` - implementations of `Distribution` trait for all `glam` types.
 * `rkyv` - implementations of `Archive`, `Serialize` and `Deserialize` for all
   `glam` types. Note that serialization is not interoperable with and without the
@@ -251,7 +245,7 @@ and benchmarks.
 The minimum supported Rust version is `1.58.1`.
 
 */
-#![doc(html_root_url = "https://docs.rs/glam/0.25.0")]
+#![doc(html_root_url = "https://docs.rs/glam/0.23.0")]
 #![cfg_attr(not(feature = "std"), no_std)]
 #![cfg_attr(target_arch = "spirv", feature(repr_simd))]
 #![deny(
@@ -274,6 +268,7 @@ mod align16;
 mod deref;
 mod euler;
 mod features;
+mod float_ex;
 
 #[cfg(target_arch = "spirv")]
 mod spirv;
@@ -299,6 +294,8 @@ mod coresimd;
 ))]
 use align16::Align16;
 
+use float_ex::FloatEx;
+
 /** `bool` vector mask types. */
 pub mod bool;
 pub use self::bool::*;
@@ -311,14 +308,6 @@ pub use self::f32::*;
 pub mod f64;
 pub use self::f64::*;
 
-/** `i16` vector types. */
-pub mod i16;
-pub use self::i16::*;
-
-/** `u16` vector types. */
-pub mod u16;
-pub use self::u16::*;
-
 /** `i32` vector types. */
 pub mod i32;
 pub use self::i32::*;
@@ -327,21 +316,9 @@ pub use self::i32::*;
 pub mod u32;
 pub use self::u32::*;
 
-/** `i64` vector types. */
-pub mod i64;
-pub use self::i64::*;
-
-/** `u64` vector types. */
-pub mod u64;
-pub use self::u64::*;
-
 /** Traits adding swizzle methods to all vector types. */
 pub mod swizzles;
 pub use self::swizzles::{Vec2Swizzles, Vec3Swizzles, Vec4Swizzles};
 
 /** Rotation Helper */
 pub use euler::EulerRot;
-
-/** A trait for extending [`prim@f32`] and [`prim@f64`] with extra methods. */
-mod float;
-pub use float::FloatExt;
