@@ -1,4 +1,4 @@
-use core::simd::{num::SimdFloat, *};
+use core::simd::*;
 
 /// Calculates the vector 3 dot product and returns answer in x lane of f32x4.
 #[inline(always)]

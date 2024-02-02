@@ -81,6 +81,4 @@ getting methods to read and write component values.
 
 ## Code generation
 
-See the [codegen README] for information on `glam`'s code generation process.
-
-[codegen README]: codegen/README.md
+See [codegen/README.md] for information on `glam`'s code generation process.
